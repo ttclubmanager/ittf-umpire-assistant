@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <meta name="description" content="سامانه قوانین داوری بین‌المللی تنیس روی میز">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>ITTF Umpire Assistant | سامانه قوانین داوری بین‌المللی تنیس روی میز</title>
+</head>
+<body>
+  <main id="app">
+    <section id="loginView" class="login-wrap">
+      <div class="brand">
+        <div class="brand-mark">ITTF</div>
+        <h1>ITTF Umpire Assistant</h1>
+        <h2>سامانه قوانین داوری بین‌المللی تنیس روی میز</h2>
+        <p>نسخه آزمایشی رابط کاربری ۱.۰</p>
+      </div>
+      <form id="loginForm" class="panel login-panel">
+        <h3>ورود به سامانه</h3>
+        <label for="username">نام کاربری</label>
+        <input id="username" autocomplete="username" placeholder="نام کاربری خود را وارد کنید" required>
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required>
+        <button class="primary" type="submit">ورود</button>
+        <p class="hint">نمونه نمایشی: نام کاربری <b>umpire</b> و رمز <b>1234</b></p>
+        <p id="loginError" class="error" aria-live="polite"></p>
+      </form>
+      <p class="offline-note">◉ طراحی با درنظرگرفتن استفاده آفلاین</p>
+    </section>
+
+    <section id="homeView" hidden>
+      <header class="topbar">
+        <div class="brand-small">
+          <div class="brand-mark small">ITTF</div>
+          <div><strong>ITTF Umpire Assistant</strong><span>سامانه قوانین داوری بین‌المللی تنیس روی میز</span></div>
+        </div>
+        <button id="logoutBtn" class="ghost">خروج</button>
+      </header>
+      <div class="profile panel">
+        <div class="avatar" id="avatar">د</div>
+        <div class="profile-info">
+          <strong id="profileName">داور نمونه</strong>
+          <span>داور | حساب آزمایشی</span>
+          <small id="dateTime"></small>
+        </div>
+        <button id="editProfile" class="ghost">ویرایش پروفایل</button>
+      </div>
+      <section class="search-area">
+        <h2>جست‌وجوی سریع قوانین</h2>
+        <div class="searchbox">
+          <input id="searchInput" placeholder="کلیدواژه فارسی یا انگلیسی را وارد کنید…" aria-label="جست‌وجوی قوانین">
+          <button id="searchBtn" class="primary">جست‌وجو</button>
+        </div>
+        <p class="hint">جست‌وجو در عنوان، شماره ماده و کلیدواژه‌ها انجام می‌شود. در نسخه بعدی متن کامل اسناد رسمی نیز افزوده خواهد شد.</p>
+        <div id="results" class="results">
+          <div class="empty">برای شروع، یک عبارت مانند «سرویس» یا «service» جست‌وجو کنید.</div>
+        </div>
+      </section>
+      <section class="quick-grid">
+        <button class="quick-card" data-action="contents"><b>☷</b><span>فهرست قوانین</span></button>
+        <button class="quick-card" data-action="saved"><b>☆</b><span>قوانین منتخب</span></button>
+        <button class="quick-card" data-action="history"><b>◷</b><span>تاریخچه جست‌وجو</span></button>
+        <button class="quick-card" data-action="settings"><b>⚙</b><span>تنظیمات</span></button>
+      </section>
+      <footer>این نسخه صرفاً نمونه اولیه رابط کاربری است؛ متن‌های نمایشی جایگزین متن رسمی قوانین نیستند.</footer>
+    </section>
+  </main>
+  <dialog id="profileDialog">
+    <form method="dialog" id="profileForm">
+      <h3>ویرایش پروفایل</h3>
+      <label for="nameInput">نام نمایشی</label>
+      <input id="nameInput" maxlength="60" placeholder="نام و نام خانوادگی">
+      <label for="photoInput">تصویر پروفایل</label>
+      <input id="photoInput" type="file" accept="image/*">
+      <div class="dialog-actions"><button class="ghost" value="cancel">انصراف</button><button id="saveProfile" class="primary" value="default">ذخیره</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

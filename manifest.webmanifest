@@ -1,0 +1,11 @@
+{
+  "name": "ITTF Umpire Assistant - سامانه قوانین داوری بین‌المللی تنیس روی میز",
+  "short_name": "ITTF Umpire",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#14243a",
+  "description": "سامانه قوانین داوری بین‌المللی تنیس روی میز"
+}
