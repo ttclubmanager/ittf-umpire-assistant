@@ -67,6 +67,7 @@ $('logoutBtn').addEventListener('click', () => {
 });
 
 function openRule(rule) {
+  
   let dialog = $('ruleDialog');
 
   if (!dialog) {
