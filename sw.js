@@ -1,4 +1,4 @@
-const CACHE = 'ittf-umpire-shell-v4';
+const CACHE = 'ittf-umpire-shell-v5';
 
 const FILES = [
   './',

@@ -145,6 +145,62 @@ function search() {
   });
 }
 
+
+// Voice search using the browser Web Speech API.
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voiceButton = $('voiceSearchBtn');
+const voiceStatus = $('voiceStatus');
+let recognition = null;
+
+if (!SpeechRecognition) {
+  voiceButton.disabled = true;
+  voiceButton.title = 'مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند.';
+  voiceStatus.textContent = 'جست‌وجوی صوتی در این مرورگر پشتیبانی نمی‌شود. از Chrome به‌روز استفاده کنید یا عبارت را تایپ کنید.';
+} else {
+  recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    voiceButton.classList.add('listening');
+    voiceButton.textContent = '🔴 در حال شنیدن…';
+    voiceStatus.textContent = 'صحبت کنید؛ پس از تشخیص گفتار، جست‌وجو به‌صورت خودکار انجام می‌شود.';
+  };
+
+  recognition.onresult = event => {
+    const transcript = event.results[0][0].transcript.trim();
+    $('searchInput').value = transcript;
+    voiceStatus.textContent = 'عبارت تشخیص‌داده‌شده: «' + transcript + '»';
+    search();
+  };
+
+  recognition.onerror = event => {
+    const messages = {
+      'not-allowed': 'دسترسی به میکروفون مسدود شده است. مجوز میکروفون را در تنظیمات مرورگر فعال کنید.',
+      'no-speech': 'گفتاری تشخیص داده نشد. دوباره تلاش کنید.',
+      'network': 'سرویس تشخیص گفتار به شبکه نیاز دارد یا اتصال برقرار نیست.',
+      'audio-capture': 'میکروفون در دسترس نیست یا توسط برنامه دیگری استفاده می‌شود.',
+      'service-not-allowed': 'مرورگر اجازه استفاده از سرویس تشخیص گفتار را نداد.'
+    };
+    voiceStatus.textContent = messages[event.error] || ('خطا در تشخیص گفتار: ' + event.error);
+  };
+
+  recognition.onend = () => {
+    voiceButton.classList.remove('listening');
+    voiceButton.textContent = '🎙 جست‌وجوی صوتی';
+  };
+
+  voiceButton.addEventListener('click', () => {
+    try {
+      recognition.lang = $('speechLanguage').value;
+      recognition.start();
+    } catch (error) {
+      voiceStatus.textContent = 'تشخیص گفتار در حال اجراست؛ چند لحظه صبر کنید و دوباره تلاش کنید.';
+    }
+  });
+}
+
 $('searchBtn').addEventListener('click', search);
 
 $('searchInput').addEventListener('keydown', e => {
